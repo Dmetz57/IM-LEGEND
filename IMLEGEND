@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<title>Libère le Monster</title>
+
+<style>
+
+body{
+background:#0b0b0b;
+color:white;
+font-family:Arial;
+text-align:center;
+margin-top:40px;
+}
+
+h1{
+color:#e10600;
+}
+
+#tachometer{
+width:320px;
+height:160px;
+border-top-left-radius:320px;
+border-top-right-radius:320px;
+border:10px solid #333;
+margin:50px auto;
+position:relative;
+}
+
+#redzone{
+position:absolute;
+right:0;
+width:30%;
+height:100%;
+background:#e10600;
+opacity:0.3;
+}
+
+#needle{
+width:5px;
+height:150px;
+background:#e10600;
+position:absolute;
+bottom:0;
+left:50%;
+transform-origin:bottom;
+transform:rotate(-90deg);
+transition:transform 0.05s linear;
+}
+
+button{
+background:#e10600;
+border:none;
+padding:20px 50px;
+font-size:22px;
+border-radius:12px;
+color:white;
+}
+
+#result{
+margin-top:30px;
+font-size:26px;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<h1>🏍️ Libère le Monster</h1>
+<p>Maintiens ACCÉLÉRER et relâche dans la zone rouge</p>
+
+<div id="tachometer">
+
+<div id="redzone"></div>
+<div id="needle"></div>
+
+</div>
+
+<button id="gas">ACCÉLÉRER</button>
+
+<div id="result"></div>
+
+<audio id="engine" src="engine.mp3"></audio>
+
+<script>
+
+let needle = document.getElementById("needle")
+let button = document.getElementById("gas")
+let result = document.getElementById("result")
+let engine = document.getElementById("engine")
+
+let angle = -90
+let interval
+
+function vibrate(power){
+if(navigator.vibrate){
+navigator.vibrate(power)
+}
+}
+
+button.addEventListener("touchstart",start)
+button.addEventListener("mousedown",start)
+
+button.addEventListener("touchend",stop)
+button.addEventListener("mouseup",stop)
+
+function start(){
+
+engine.currentTime=0
+engine.play()
+
+interval=setInterval(()=>{
+
+angle+=3
+
+if(angle>90) angle=90
+
+needle.style.transform="rotate("+angle+"deg)"
+
+vibrate(20)
+
+},30)
+
+}
+
+function stop(){
+
+clearInterval(interval)
+
+engine.pause()
+
+if(angle>45 && angle<70){
+
+vibrate([200,100,200])
+
+result.innerHTML="🔥 MONSTER LIBÉRÉ !"
+
+}else{
+
+result.innerHTML="💨 Raté... le Monster demande plus de précision."
+
+}
+
+}
+
+</script>
+
+</body>
+</html>
